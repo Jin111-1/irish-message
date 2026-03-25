@@ -47,3 +47,4 @@ sonar-project.properties
 .github
 
 .husky
+/src/generated/prisma
