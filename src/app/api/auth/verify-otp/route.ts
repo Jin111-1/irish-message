@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { AuthService } from "@/services/auth.service";
 import { verifyOtpSchema } from "@/lib/validations/auth";
 
-import { AUTH_COOKIE_NAME, AUTH_COOKIE_OPTIONS } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, AUTH_COOKIE_OPTIONS, REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
@@ -28,11 +28,11 @@ export async function POST(request: Request) {
     }
 
     if (serviceResult.success && serviceResult.data?.session?.access_token) {
-      (await cookies()).set(
-        AUTH_COOKIE_NAME,
-        serviceResult.data.session.access_token,
-        AUTH_COOKIE_OPTIONS
-      );
+      const cookieStore = await cookies();
+      cookieStore.set(AUTH_COOKIE_NAME, serviceResult.data.session.access_token, AUTH_COOKIE_OPTIONS);
+      if (serviceResult.data.session.refresh_token) {
+        cookieStore.set(REFRESH_COOKIE_NAME, serviceResult.data.session.refresh_token, REFRESH_COOKIE_OPTIONS);
+      }
     }
 
     return NextResponse.json(

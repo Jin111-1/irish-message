@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { AuthService } from "@/services/auth.service";
-import { AUTH_COOKIE_NAME, AUTH_COOKIE_OPTIONS } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, AUTH_COOKIE_OPTIONS, REFRESH_COOKIE_NAME } from "@/lib/auth";
 
 export async function POST() {
   try {
@@ -22,6 +22,10 @@ export async function POST() {
 
   (await cookies()).delete({
     name: AUTH_COOKIE_NAME,
+    path: AUTH_COOKIE_OPTIONS.path,
+  });
+  (await cookies()).delete({
+    name: REFRESH_COOKIE_NAME,
     path: AUTH_COOKIE_OPTIONS.path,
   });
 
